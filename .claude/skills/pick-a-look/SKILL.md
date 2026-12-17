@@ -1,0 +1,14 @@
+---
+name: pick-a-look
+description: Help the designer choose a visual direction from a few adjectives, show options, and apply one. Use for styling, theme, colours, fonts, or "make it feel more …".
+---
+# Pick a look
+
+1. Ask for three to five adjectives (for example: calm, editorial, playful, sharp, warm), one or two sites they like, and anything they dislike.
+2. Optional: [taste-skill](https://github.com/leonxlnx/taste-skill) (third party, MIT) has good guidance for design direction that doesn't look generic. If they're happy for you to, read `skills/taste-skill/SKILL.md` there and use its judgement. Read only; don't install it or run its scripts unless they ask.
+3. Write three clearly different options to `theme/options/a.css`, `b.css`, `c.css`. Override the tokens in `theme/style.css` (colours, `--font`, `--font-head`, `--radius`, `--wide`) and, where the direction needs it, layout rules such as `.grid`, `.hero`, and `.card`. Cover light and dark.
+4. Run `npm run preview` and `npm run looks`. Show each with a two-line description tied to their words.
+5. Save the chosen one (mixes welcome) as `theme/custom.css`. Leave `style.css` alone. Set `accent` and `accentDark` in `site.json` to `""` unless they want to override the look's accent.
+6. Check contrast and phone width, then `npm run check`.
+
+Fonts: system fonts by default. For a custom one, ask before downloading, check the licence allows self-hosting, and put it in `theme/fonts/`.

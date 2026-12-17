@@ -1,0 +1,28 @@
+// Local preview of dist/. Rebuilds on each page load. Usage: npm run preview
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { join, extname, normalize } from 'node:path';
+import { at, MIME } from './lib.mjs';
+
+const port = Number(process.env.PORT) || 8130;
+const build = () => execFileSync(process.execPath, [at('scripts', 'build.mjs')], { stdio: 'inherit' });
+build();
+
+createServer(async (req, res) => {
+  let path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  if (req.headers.accept?.includes('text/html') && !path.includes('_looks')) { try { build(); } catch { /* error is printed; serve the last build */ } }
+  let file = join(at('dist'), path);
+  try {
+    if ((await stat(file)).isDirectory()) {
+      if (!path.endsWith('/')) { res.writeHead(301, { Location: `${path}/` }); return res.end(); }
+      file = join(file, 'index.html');
+    }
+    const body = await readFile(file);
+    res.writeHead(200, { 'Content-Type': MIME[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    res.end(body);
+  } catch {
+    res.writeHead(404, { 'Content-Type': MIME['.html'] });
+    res.end(await readFile(at('dist', '404.html')).catch(() => 'Not found'));
+  }
+}).listen(port, '127.0.0.1', () => console.log(`Preview: http://localhost:${port}`));

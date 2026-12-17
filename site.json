@@ -1,0 +1,49 @@
+{
+  "name": "Robin Vale",
+  "role": "Product designer",
+  "headline": "I design calm software for busy people.",
+  "intro": "Product designer working on tools for health, travel and everyday admin. This is a demo: the person and the projects are made up.",
+  "description": "Portfolio of Robin Vale, a made-up product designer used to demonstrate this template.",
+  "url": "",
+  "email": "hello@example.com",
+  "lang": "en",
+  "accent": "",
+  "accentDark": "",
+  "about": {
+    "enabled": true
+  },
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/"
+    },
+    {
+      "label": "Dribbble",
+      "url": "https://dribbble.com/"
+    }
+  ],
+  "demoPassword": "demo-portfolio-2026",
+  "pieces": [
+    {
+      "slug": "tidewater",
+      "title": "Tidewater booking",
+      "year": "2026",
+      "role": "Lead designer",
+      "summary": "Booking a ferry in under a minute, on a phone, in the rain.",
+      "cover": "cover.svg"
+    },
+    {
+      "slug": "sprout",
+      "title": "Sprout care plans",
+      "year": "2025",
+      "role": "Product designer",
+      "summary": "A plant care app that nags less and helps more.",
+      "cover": "cover.svg"
+    },
+    {
+      "slug": "ledger",
+      "title": "Ledger redesign",
+      "protected": true
+    }
+  ]
+}
