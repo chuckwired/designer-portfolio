@@ -9,6 +9,7 @@ description: Password protect a case study, change or find a password, unprotect
 Tell them these, once, in plain words:
 - `private/` is **not backed up** by git. They should keep a copy somewhere safe, with the passwords.
 - Anyone can download the locked file and keep guessing, so passwords must be long. The generated ones are strong.
+- A viewer's device remembers the password for 30 days ("Lock on this device" forgets it). Changing the password and relocking ends that once published.
 - The title stays visible. Anyone with the password can copy or share the content.
 - This suits "not for casual eyes". For secrets that would cause real harm, don't publish them at all.
 

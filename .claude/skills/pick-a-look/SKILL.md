@@ -9,6 +9,6 @@ description: Help the designer choose a visual direction from a few adjectives, 
 3. Write three clearly different options to `theme/options/a.css`, `b.css`, `c.css`. Override the tokens in `theme/style.css` (colours, `--font`, `--font-head`, `--radius`, `--wide`) and, where the direction needs it, layout rules such as `.grid`, `.hero`, and `.card`. Cover light and dark.
 4. Run `node scripts/serve.mjs` and `node scripts/looks.mjs`. Show each with a two-line description tied to their words.
 5. Save the chosen one (mixes welcome) as `theme/custom.css`. Leave `style.css` alone. Set `accent` and `accentDark` in `site.json` to `""` unless they want to override the look's accent.
-6. Check contrast and phone width, then `node scripts/check.mjs`.
+6. Check contrast and phone width, then `node scripts/check.mjs`. Offer `polish` for motion and detail.
 
 Fonts: system fonts by default. For a custom one, ask before downloading, check the licence allows self-hosting, and put it in `theme/fonts/`.

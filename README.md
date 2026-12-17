@@ -44,6 +44,7 @@ The built pages (`index.html` and the folders beside it) are committed, so hosts
 
 Protected words and images are encrypted on your computer (AES-256-GCM, key from your password with PBKDF2). Only the encrypted file is committed and published, so the repo can be public.
 
+- A viewer's device remembers a working password for 30 days. On a shared computer they should press "Lock on this device".
 - `private/` is ignored by git. **Back it up yourself.**
 - Anyone can download the encrypted file and guess passwords offline. Use long ones.
 - Titles stay visible, and anyone with the password can share what they see.
@@ -53,6 +54,10 @@ Protected words and images are encrypted on your computer (AES-256-GCM, key from
 ## Demo
 
 The sample designer and projects are made up. The locked demo piece opens with `demo-portfolio-2026`.
+
+## Design help
+
+Two third-party skills are referenced, not bundled; Claude reads them if you agree: [taste-skill](https://github.com/leonxlnx/taste-skill) for choosing a direction and [apple-design](https://github.com/emilkowalski/skills/tree/main/skills/apple-design) by Emil Kowalski for motion and detail.
 
 ## Licence
 

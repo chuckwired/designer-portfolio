@@ -22,7 +22,7 @@
 <nav aria-label="Primary">
 <a href="../#work">Work</a>
 <a href="../about/">About</a>
-<a href="mailto:hello@example.com">Email</a>
+<span class="contact"><a class="mail" href="mailto:hello@example.com" aria-label="Email hello@example.com"><span class="mw" aria-hidden="true"><span>Email</span><span>hello@example.com</span></span></a><span class="copied" role="status"></span></span>
 </nav>
 </header>
 <main id="main">
@@ -32,6 +32,7 @@
 <p><svg class="lock" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm1.5 0h5V5a2.5 2.5 0 0 0-5 0z" fill="currentColor"/></svg> This case study is private. Enter the password you were given.</p>
 <label for="pw">Password</label>
 <div class="row"><input id="pw" type="password" required autocomplete="current-password"><button type="submit">Unlock</button></div>
+<p class="hint">This device will remember it for 30 days.</p>
 <p id="gate-msg" role="status"></p>
 <noscript><p>Unlocking needs JavaScript.</p></noscript>
 </form>
@@ -44,6 +45,7 @@
 <span>&copy; 2026 Robin Vale</span>
 <span><a href="https://www.linkedin.com/">LinkedIn</a> <a href="https://dribbble.com/">Dribbble</a></span>
 </footer>
+<script type="module" src="../assets/email.js"></script>
 <script type="module" src="../assets/unlock.js"></script>
 </body>
 </html>

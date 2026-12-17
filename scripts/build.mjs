@@ -75,7 +75,7 @@ ${overrides ? `<style>${overrides}</style>` : ''}
 <nav aria-label="Primary">
 <a href="${home}#work">Work</a>
 ${about ? `<a href="${root}about/"${path === 'about/' ? ' aria-current="page"' : ''}>About</a>` : ''}
-${site.email ? `<a href="mailto:${esc(site.email)}">Email</a>` : ''}
+${site.email ? `<span class="contact"><a class="mail" href="mailto:${esc(site.email)}" aria-label="Email ${esc(site.email)}"><span class="mw" aria-hidden="true"><span>Email</span><span>${esc(site.email)}</span></span></a><span class="copied" role="status"></span></span>` : ''}
 </nav>
 </header>
 <main id="main">
@@ -85,6 +85,7 @@ ${body}
 <span>&copy; ${new Date().getFullYear()} ${esc(site.name)}</span>
 <span>${(site.links || []).map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join(' ')}</span>
 </footer>
+${site.email ? `<script type="module" src="${root}assets/email.js"></script>` : ''}
 ${script ? `<script type="module" src="${root}assets/${script}"></script>` : ''}
 </body>
 </html>
@@ -153,6 +154,7 @@ for (const [i, p] of pieces.entries()) {
 <p>${lockIcon} This case study is private. Enter the password you were given.</p>
 <label for="pw">Password</label>
 <div class="row"><input id="pw" type="password" required autocomplete="current-password"><button type="submit">Unlock</button></div>
+<p class="hint">This device will remember it for 30 days.</p>
 <p id="gate-msg" role="status"></p>
 <noscript><p>Unlocking needs JavaScript.</p></noscript>
 </form>

@@ -13,6 +13,7 @@ A static portfolio for one designer. You (Claude) help them run it. They may not
 | Start their portfolio | `setup` |
 | Add or bring in case studies (names, website, documents, pasted text) | `import-work` |
 | Choose or change the look | `pick-a-look` |
+| Refine motion, interactions, type; a final design pass | `polish` |
 | Protect a piece, change a password, work on a new computer | `protect` |
 | Put it online or update it | `publish` |
 
