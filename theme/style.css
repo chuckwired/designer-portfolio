@@ -28,14 +28,14 @@ img { max-width: 100%; height: auto; }
 .nav [aria-current] { color: var(--ink); }
 .contact { position: relative; }
 .mail { display: block; }
-/* "Email" leaves to the right; after a beat the address follows in from the right. Closing is the reverse. */
+/* "Email" drops away; after a beat the address slides in from the right. Closing is the reverse. */
 .mw { display: grid; grid-template-columns: 100%; justify-items: end; overflow: hidden; transition: width .5s cubic-bezier(.32,.72,0,1); }
 .mw > span { grid-area: 1 / 1; width: max-content; white-space: nowrap; transition: transform .45s cubic-bezier(.32,.72,0,1); }
-.mw > span:first-child { transition-delay: .18s; }
+.mw > span:first-child { transition-delay: .22s; }
 .mw > span + span { transform: translateX(calc(100% + 4rem)); transition-delay: 0s; }
 .mail.on { color: var(--ink); }
-.mail.on .mw > span:first-child { transform: translateX(calc(100% + 1rem)); transition-delay: 0s; }
-.mail.on .mw > span + span { transform: none; transition-delay: .18s; }
+.mail.on .mw > span:first-child { transform: translateY(110%); transition-delay: 0s; }
+.mail.on .mw > span + span { transform: none; transition-delay: .22s; }
 .copied { position: absolute; top: 100%; right: 0; font-size: .8125rem; white-space: nowrap; }
 
 h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }

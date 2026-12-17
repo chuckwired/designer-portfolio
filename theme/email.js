@@ -1,4 +1,4 @@
-// "Email" slides out to the right, then the address slides in from the right. Click again to copy it.
+// "Email" slides down, then the address slides in from the right. Click again to copy it.
 // Without JavaScript it stays an ordinary mailto link.
 const link = document.querySelector('a.mail');
 if (link) {
