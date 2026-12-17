@@ -1,12 +1,17 @@
-// Safety and quality checks. Usage: npm run check (also runs before every commit: npm run setup)
+// Builds, then runs the safety and quality checks. Usage: node scripts/check.mjs
+// Also runs before every commit once you have run: node scripts/setup.mjs
 import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname, relative } from 'node:path';
-import { ROOT, at, loadSite, loadPasswords, readJSON, walk, inside, isLocalRef, markdown, slugProblem, decrypt, bundlePrivate, MIN_PASSWORD } from './lib.mjs';
+import { ROOT, at, loadSite, loadPasswords, readJSON, walk, inside, isLocalRef, markdown, slugProblem, decrypt, bundlePrivate, builtFiles, MIN_PASSWORD } from './lib.mjs';
+
+execFileSync(process.execPath, [at('scripts', 'build.mjs')], { stdio: 'inherit' });
 
 const errors = [];
 const warnings = [];
 const git = (...args) => { try { return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
+
+if (existsSync(at('package.json'))) errors.push('Remove package.json: with it, DigitalOcean treats the site as a paid Node web service');
 
 const site = loadSite();
 const passwords = loadPasswords();
@@ -28,11 +33,11 @@ for (const p of site.pieces) {
     if (walk(publicDir).length) errors.push(`${slug}: is protected but still has readable files in content/pieces/${slug}. Move them to private/${slug}/`);
     if (['summary', 'role', 'year', 'cover', 'team'].some((k) => p[k])) warnings.push(`${slug}: site.json is public. Only its title is shown; remove other details.`);
     const source = existsSync(at('private', slug, 'index.md'));
-    if (!existsSync(locked)) errors.push(`${slug}: not locked yet. Run: npm run lock`);
+    if (!existsSync(locked)) errors.push(`${slug}: not locked yet. Run: node scripts/lock.mjs`);
     if (passwords[slug] && passwords[slug].length < MIN_PASSWORD) errors.push(`${slug}: password is shorter than ${MIN_PASSWORD} characters`);
     if (source && existsSync(locked) && passwords[slug]) {
-      try { if ((await decrypt(readJSON(locked), passwords[slug])) !== bundlePrivate(slug)) errors.push(`${slug}: private/ has changes that are not locked. Run: npm run lock`); }
-      catch { errors.push(`${slug}: the locked file does not match its password. Run: npm run lock`); }
+      try { if ((await decrypt(readJSON(locked), passwords[slug])) !== bundlePrivate(slug)) errors.push(`${slug}: private/ has changes that are not locked. Run: node scripts/lock.mjs`); }
+      catch { errors.push(`${slug}: the locked file does not match its password. Run: node scripts/lock.mjs`); }
     }
     if (git('log', '--all', '--oneline', '--', `content/pieces/${slug}`)) warnings.push(`${slug}: was once committed unprotected, so git history still shows it. Locking does not remove that.`);
   } else {
@@ -63,7 +68,7 @@ for (const f of [...walk(at('content', 'pieces')), ...walk(at('private')).filter
 }
 
 /* no private sentence may appear in anything public */
-const publicFiles = [...walk(at('content')), ...walk(at('dist')), at('site.json')].filter((f) => /\.(md|html|txt|xml|json)$/.test(f));
+const publicFiles = [...walk(at('content')), ...builtFiles().map((f) => at(f)), at('site.json')].filter((f) => /\.(md|html|txt|xml|json)$/.test(f));
 const publicText = publicFiles.map((f) => [relative(ROOT, f), readFileSync(f, 'utf8')]);
 for (const f of walk(at('private')).filter((f) => f.endsWith('.md') && notImport(f))) {
   const lines = readFileSync(f, 'utf8').split('\n').map((l) => l.replace(/^[#>\-\s\d.]+/, '').trim()).filter((l) => l.length >= 40);

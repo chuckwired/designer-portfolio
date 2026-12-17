@@ -1,11 +1,11 @@
-// site.json + content/ + theme/ -> dist/. Needs no password. Usage: npm run build
-import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, existsSync } from 'node:fs';
+// site.json + content/ + theme/ -> index.html and friends at the top level. Needs no password.
+// Usage: node scripts/build.mjs
+import { readFileSync, writeFileSync, mkdirSync, rmSync, rmdirSync, copyFileSync, existsSync } from 'node:fs';
 import { dirname, join, relative, extname } from 'node:path';
-import { at, loadSite, readJSON, markdown, esc, walk, isLocalRef, inside, slugProblem } from './lib.mjs';
+import { at, loadSite, readJSON, markdown, esc, walk, isLocalRef, inside, slugProblem, builtFiles } from './lib.mjs';
 
 const site = loadSite();
-const dist = at('dist');
-const base = (process.env.SITE_URL || site.url || process.env.URL || '').replace(/\/$/, '');
+const base = (site.url || '').replace(/\/$/, '');
 const about = site.about?.enabled !== false && existsSync(at('content', 'about.md'));
 const pieces = site.pieces.filter((p) => !p.draft);
 
@@ -16,9 +16,22 @@ for (const p of pieces) {
   seen.add(p.slug);
 }
 
-rmSync(dist, { recursive: true, force: true });
-const write = (path, text) => { mkdirSync(dirname(join(dist, path)), { recursive: true }); writeFileSync(join(dist, path), text); };
-const copy = (from, path) => { mkdirSync(dirname(join(dist, path)), { recursive: true }); copyFileSync(from, join(dist, path)); };
+// Remove what the last build wrote (and only that), then any folders left empty.
+for (const file of builtFiles()) {
+  rmSync(inside(at(), file), { force: true });
+  for (let dir = dirname(file); dir !== '.'; dir = dirname(dir)) { try { rmdirSync(at(dir)); } catch { break; } }
+}
+const built = new Set();
+const saveList = () => writeFileSync(at('.built.json'), JSON.stringify([...built].sort(), null, 1) + '\n');
+const target = (path) => {
+  const rel = relative(at(), inside(at(), path)).split('\\').join('/');
+  built.add(rel);
+  saveList(); // kept current, so a failed build can still be cleaned up
+  mkdirSync(dirname(at(rel)), { recursive: true });
+  return at(rel);
+};
+const write = (path, text) => writeFileSync(target(path), text);
+const copy = (from, path) => copyFileSync(from, target(path));
 
 const lockIcon = '<svg class="lock" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm1.5 0h5V5a2.5 2.5 0 0 0-5 0z" fill="currentColor"/></svg>';
 
@@ -86,7 +99,7 @@ function publicBody(mdPath, srcDir, outDir) {
   });
 }
 
-for (const f of walk(at('theme')).filter((f) => !relative(at('theme'), f).startsWith('options'))) copy(f, join('assets', relative(at('theme'), f)));
+for (const f of walk(at('theme')).filter((f) => !/^(options|package\.json)/.test(relative(at('theme'), f)))) copy(f, join('assets', relative(at('theme'), f)));
 
 const coverPath = (p) => {
   if (p.protected || !p.cover) return null;
@@ -129,7 +142,7 @@ for (const [i, p] of pieces.entries()) {
   const onward = `<nav class="onward" aria-label="More work"><a href="../#work">All work</a>${next !== p ? `<a href="../${next.slug}/">Next: ${esc(next.title)}</a>` : ''}</nav>`;
   if (p.protected) {
     const locked = at('content', 'locked', `${p.slug}.json`);
-    if (!existsSync(locked)) throw new Error(`"${p.slug}" is protected but not locked yet. Run: npm run lock`);
+    if (!existsSync(locked)) throw new Error(`"${p.slug}" is protected but not locked yet. Run: node scripts/lock.mjs`);
     const box = JSON.stringify(readJSON(locked)).replace(/</g, '\\u003c');
     write(`${p.slug}/index.html`, page({
       path: `${p.slug}/`, root: '../', title: p.title, noindex: true, script: 'unlock.js',
@@ -193,5 +206,6 @@ const urls = ['', ...(about ? ['about/'] : []), ...listed.map((p) => `${p.slug}/
 if (base) write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(`${base}/${u}`)}</loc></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\n${base ? `\nSitemap: ${base}/sitemap.xml\n` : ''}`);
 
-console.log(`Built dist/: ${listed.length} public, ${pieces.length - listed.length} protected${about ? ', about page' : ''}.`);
-if (!base) console.log('No site address set ("url" in site.json or SITE_URL), so no sitemap.');
+saveList();
+console.log(`Built: ${listed.length} public, ${pieces.length - listed.length} protected${about ? ', about page' : ''}.`);
+if (!base) console.log('No "url" set in site.json, so no sitemap.');

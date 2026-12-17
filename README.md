@@ -19,24 +19,26 @@ You need [Node](https://nodejs.org) 22 or newer. There are no packages to instal
 ## By hand
 
 ```sh
-npm run setup     # once: safety check before every commit
-npm run preview   # http://localhost:8130
+node scripts/setup.mjs     # once: safety check before every commit
+node scripts/serve.mjs   # http://localhost:8130
 ```
 
 | To | Do |
 |---|---|
-| Add a piece | `npm run new -- my-project "My project"`, write `content/pieces/my-project/index.md`, fill in `site.json`, remove `"draft"` |
-| Protect a piece | `npm run new -- my-project "My project" --protected`, write `private/my-project/index.md`, `npm run lock` |
-| Set a password | edit `private/passwords.json` (14+ characters), `npm run lock` |
+| Add a piece | `node scripts/new.mjs my-project "My project"`, write `content/pieces/my-project/index.md`, fill in `site.json`, remove `"draft"` |
+| Protect a piece | `node scripts/new.mjs my-project "My project" --protected`, write `private/my-project/index.md`, `node scripts/lock.mjs` |
+| Set a password | edit `private/passwords.json` (14+ characters), `node scripts/lock.mjs` |
 | Turn off About | `"about": { "enabled": false }` in `site.json` |
 | Change the look | add rules to `theme/custom.css` |
-| Check everything | `npm run check` |
+| Check everything | `node scripts/check.mjs` |
 
 ## Publish
 
-**DigitalOcean:** connect your repo as a Static Site in App Platform. Build command `npm run build`, output directory `dist`, error document `404.html`, variable `SITE_URL` = `${APP_URL}`. It redeploys on each push.
+The built pages (`index.html` and the folders beside it) are committed, so hosts have nothing to build.
 
-**Netlify:** `npm run zip`, then drag `site.zip` onto [app.netlify.com/drop](https://app.netlify.com/drop).
+**DigitalOcean:** create an app from your repo. It should be detected as a **Static Site** with no build command. If it says Web Service or shows a price, stop and check there is no `package.json`. It redeploys on each push.
+
+**Netlify:** `node scripts/zip.mjs`, then drag `site.zip` onto [app.netlify.com/drop](https://app.netlify.com/drop). **Never drag the whole project folder**, because it holds `private/`.
 
 ## Password protection: what it does and doesn't do
 

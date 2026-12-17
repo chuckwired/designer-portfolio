@@ -4,16 +4,17 @@ description: Put the portfolio online or push an update, on DigitalOcean App Pla
 ---
 # Publish
 
-Always first: `npm run check`, and look for "To add:" lines. Ask before anything goes public.
+Always first: `node scripts/check.mjs`, and look for "To add:" lines. Ask before anything goes public.
 
 ## DigitalOcean (updates on every push)
-1. They need their own GitHub repo (public is fine; private is fine too). Create it with them; ask before pushing.
-2. In DigitalOcean: Create, App Platform, choose the repo and branch, leave auto-deploy on, resource type **Static Site**.
-3. Build command `npm run build`, output directory `dist`, error document `404.html`. Add the build-time variable `SITE_URL` = `${APP_URL}` (or their domain).
-4. Later updates: `npm run check`, commit, ask, push. `.do/app.yaml` has the same settings for `doctl` users.
+The built pages are committed; DigitalOcean builds nothing.
+1. They need their own GitHub repo. Create it with them; ask before pushing.
+2. In DigitalOcean: Create, App Platform, choose the repo and branch, leave auto-deploy on. It must show **Static Site**, with no build command. If it shows Web Service or a monthly price, stop: a `package.json` has probably appeared at the top level.
+3. Set `url` in `site.json` to the live address (for the sitemap), then commit and push again.
+4. Later updates: commit (the hook rebuilds and adds the pages), ask, push.
 
 ## Netlify (upload a zip)
-1. `npm run zip`.
+1. `node scripts/zip.mjs`. Upload only `site.zip`, **never the project folder** (it holds `private/`).
 2. They drag `site.zip` onto https://app.netlify.com/drop, or onto an existing site's Deploys page to update it. They sign in and upload; you don't.
 3. For a sitemap and share images, set `url` in `site.json` to the site address and zip again.
 

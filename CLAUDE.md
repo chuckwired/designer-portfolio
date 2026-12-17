@@ -4,7 +4,7 @@ A static portfolio for one designer. You (Claude) help them run it. They may not
 
 ## Start of a session
 - If `site.json` has `demoPassword`, this is still the demo. Offer to make it theirs with the `setup` skill.
-- If `.git/config` has no `hooksPath`, run `npm run setup` (turns on the pre-commit safety check).
+- If `.git/config` has no `hooksPath`, run `node scripts/setup.mjs` (turns on the pre-commit safety check).
 - Needs Node 22.2 or newer (`node -v`). No packages to install.
 
 ## Which skill
@@ -22,24 +22,27 @@ A static portfolio for one designer. You (Claude) help them run it. They may not
 | `site.json` | name, intro, links, order of pieces, About on/off (`about.enabled`) | yes |
 | `content/pieces/<slug>/` | `index.md` and images of an open piece | yes |
 | `content/about.md` | About page | yes |
-| `content/locked/<slug>.json` | encrypted piece, made by `npm run lock` | yes, unreadable without password |
+| `content/locked/<slug>.json` | encrypted piece, made by `node scripts/lock.mjs` | yes, unreadable without password |
 | `private/` | source of protected pieces, `passwords.json`, raw imports | **no, ignored by git** |
 | `theme/` | `style.css` (base), `custom.css` (their look), `unlock.js`, `markdown.js` | yes |
-| `dist/`, `site.zip` | build output | ignored |
+| `index.html`, `404.html`, `about/`, `<slug>/`, `assets/`, `llms.txt`, `robots.txt`, `sitemap.xml`, `.built.json` | built pages. **Never edit by hand**; change the source and rebuild | yes, committed |
+| `site.zip` | upload for Netlify | ignored |
 
 ## Scripts (run them; don't redo their job by hand)
 | Command | When |
 |---|---|
-| `npm run preview` | see the site at http://localhost:8130 |
-| `npm run new -- <slug> "Title" [--protected]` | start a piece |
-| `npm run lock` | after any edit under `private/<slug>/` |
-| `npm run restore -- <slug>` | recreate `private/<slug>/` from the locked file |
-| `npm run check` | after any change, and always before commit or publish |
-| `npm run looks` | compare `theme/options/*.css` |
-| `npm run zip` | make `site.zip` for Netlify |
-| `npm run reset` | remove the demo designer |
+| `node scripts/serve.mjs` | see the site at http://localhost:8130 |
+| `node scripts/new.mjs <slug> "Title" [--protected]` | start a piece |
+| `node scripts/lock.mjs` | after any edit under `private/<slug>/` |
+| `node scripts/restore.mjs <slug>` | recreate `private/<slug>/` from the locked file |
+| `node scripts/check.mjs` | after any change, and always before commit or publish |
+| `node scripts/looks.mjs` | compare `theme/options/*.css` |
+| `node scripts/zip.mjs` | make `site.zip` for Netlify |
+| `node scripts/reset.mjs` | remove the demo designer |
 
 ## Rules
+- **Never add `package.json` (or other app manifests) at the top level.** DigitalOcean would treat the site as a paid Node web service.
+- The built pages are what gets published. Commit them with the source (the hook does this).
 - Assume the repo is public. Anything outside `private/` is readable by anyone, **including drafts** (`"draft": true` only hides a piece from the site).
 - Before writing a piece into `content/`, ask whether it can be public. If unsure, make it protected.
 - Never commit `private/`, never `git add -f`, never skip the hook with `--no-verify`.

@@ -6,10 +6,10 @@ description: Turn the demo into the designer's own portfolio and build a first d
 
 Ask in small groups, not all at once. Accept "skip" and "not sure"; a rough draft today beats a complete form.
 
-1. **Get ready.** Check `node -v` (22.2+). Run `npm run setup`. If `git remote` shows the template as `origin`, rename it (`git remote rename origin template`) so their work never pushes there.
+1. **Get ready.** Check `node -v` (22.2+). Run `node scripts/setup.mjs`. If `git remote` shows the template as `origin`, rename it (`git remote rename origin template`) so their work never pushes there.
 2. **About them.** Name, role, one line on what they do, email, links, and whether they want an About page.
 3. **Look.** Follow `pick-a-look`.
 4. **Work.** Follow `import-work`. Names alone are fine.
-5. **Build.** `npm run reset` (removes the demo), then fill `site.json`, `content/about.md`, and the pieces. Delete nothing of theirs.
-6. **Show.** `npm run check`, then `npm run preview`. Open it, look at it yourself on desktop and phone widths, fix what's off, then show them.
+5. **Build.** `node scripts/reset.mjs` (removes the demo), then fill `site.json`, `content/about.md`, and the pieces. Delete nothing of theirs.
+6. **Show.** `node scripts/check.mjs`, then `node scripts/serve.mjs`. Open it, look at it yourself on desktop and phone widths, fix what's off, then show them.
 7. **Hand over.** List the gaps still to fill and offer `publish`.

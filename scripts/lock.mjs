@@ -1,4 +1,4 @@
-// Encrypts private/<slug>/ into content/locked/<slug>.json. Usage: npm run lock [-- <slug>]
+// Encrypts private/<slug>/ into content/locked/<slug>.json. Usage: node scripts/lock.mjs [-- <slug>]
 import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { randomInt } from 'node:crypto';
 import { at, loadSite, loadPasswords, readJSON, encrypt, decrypt, renderBundle, bundlePrivate, MIN_PASSWORD } from './lib.mjs';
@@ -20,7 +20,7 @@ mkdirSync(at('content', 'locked'), { recursive: true });
 for (const { slug } of targets) {
   const out = at('content', 'locked', `${slug}.json`);
   if (!existsSync(at('private', slug, 'index.md'))) {
-    if (existsSync(out)) { console.log(`${slug}: no private source on this computer, keeping the locked file (npm run restore -- ${slug} brings the source back)`); continue; }
+    if (existsSync(out)) { console.log(`${slug}: no private source on this computer, keeping the locked file (node scripts/restore.mjs ${slug} brings the source back)`); continue; }
     fail(`${slug}: nothing to lock. Write private/${slug}/index.md first.`);
   }
   if (!passwords[slug]) {

@@ -1,4 +1,4 @@
-// Recreates private/<slug>/ from the locked file, e.g. on a new computer. Usage: npm run restore -- <slug>
+// Recreates private/<slug>/ from the locked file, e.g. on a new computer. Usage: node scripts/restore.mjs <slug>
 // Asks for the password in the terminal, or reads it from private/passwords.json.
 import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -6,7 +6,7 @@ import { createInterface } from 'node:readline/promises';
 import { at, loadPasswords, readJSON, decrypt, inside, slugProblem } from './lib.mjs';
 
 const slug = process.argv[2];
-if (!slug || slugProblem(slug)) { console.error('Usage: npm run restore -- <slug>'); process.exit(1); }
+if (!slug || slugProblem(slug)) { console.error('Usage: node scripts/restore.mjs <slug>'); process.exit(1); }
 const dir = at('private', slug);
 if (existsSync(at('private', slug, 'index.md'))) { console.error(`private/${slug}/index.md already exists. Move it away first so nothing is overwritten.`); process.exit(1); }
 

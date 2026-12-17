@@ -1,4 +1,4 @@
-// Turns on the safety check that runs before every commit. Usage: npm run setup
+// Turns on the safety check that runs before every commit. Usage: node scripts/setup.mjs
 import { execFileSync } from 'node:child_process';
 import { existsSync, chmodSync } from 'node:fs';
 import { at, ROOT } from './lib.mjs';

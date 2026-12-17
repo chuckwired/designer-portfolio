@@ -1,17 +1,17 @@
-// Builds, checks and writes site.zip for drag-and-drop upload to Netlify. Usage: npm run zip
+// Builds, checks and writes site.zip for drag-and-drop upload to Netlify. Usage: node scripts/zip.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { relative, sep } from 'node:path';
 import { deflateRawSync, crc32 } from 'node:zlib';
-import { at, walk } from './lib.mjs';
+import { at, builtFiles } from './lib.mjs';
 
-for (const script of ['build.mjs', 'check.mjs']) execFileSync(process.execPath, [at('scripts', script)], { stdio: 'inherit' });
+execFileSync(process.execPath, [at('scripts', 'check.mjs')], { stdio: 'inherit' });
 
 const local = [];
 const central = [];
 let offset = 0;
-for (const file of walk(at('dist'))) {
-  const name = Buffer.from(relative(at('dist'), file).split(sep).join('/'));
+for (const file of builtFiles().map((f) => at(f))) {
+  const name = Buffer.from(relative(at(), file).split(sep).join('/'));
   const raw = readFileSync(file);
   const data = deflateRawSync(raw);
   const meta = Buffer.alloc(26); // version, flags, method, time, date, crc, sizes, name and extra length

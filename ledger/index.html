@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger redesign · Robin Vale</title>
+<meta name="description" content="This case study is password protected.">
+<meta name="robots" content="noindex">
+<meta property="og:site_name" content="Robin Vale">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ledger redesign · Robin Vale">
+<meta property="og:description" content="This case study is password protected.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23808080'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<a class="mark" href="../">Robin Vale</a>
+<nav aria-label="Primary">
+<a href="../#work">Work</a>
+<a href="../about/">About</a>
+<a href="mailto:hello@example.com">Email</a>
+</nav>
+</header>
+<main id="main">
+<article class="piece">
+<h1>Ledger redesign</h1>
+<form id="gate" class="gate">
+<p><svg class="lock" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm1.5 0h5V5a2.5 2.5 0 0 0-5 0z" fill="currentColor"/></svg> This case study is private. Enter the password you were given.</p>
+<label for="pw">Password</label>
+<div class="row"><input id="pw" type="password" required autocomplete="current-password"><button type="submit">Unlock</button></div>
+<p id="gate-msg" role="status"></p>
+<noscript><p>Unlocking needs JavaScript.</p></noscript>
+</form>
+<div id="unlocked" class="prose" tabindex="-1" hidden></div>
+<script type="application/json" id="box">{"v":1,"iterations":600000,"salt":"88g8J1MW8Py/w8/qIpoJdw==","iv":"tbOGzZ6croxOVQVk","data":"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"}</script>
+<nav class="onward" aria-label="More work"><a href="../#work">All work</a><a href="../tidewater/">Next: Tidewater booking</a></nav>
+</article>
+</main>
+<footer>
+<span>&copy; 2026 Robin Vale</span>
+<span><a href="https://www.linkedin.com/">LinkedIn</a> <a href="https://dribbble.com/">Dribbble</a></span>
+</footer>
+<script type="module" src="../assets/unlock.js"></script>
+</body>
+</html>
