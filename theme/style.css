@@ -29,7 +29,7 @@ img { max-width: 100%; height: auto; }
 .contact { position: relative; }
 .mail { display: block; }
 /* "Email" leaves to the right; after a beat the address follows in from the right. Closing is the reverse. */
-.mw { display: grid; justify-items: end; overflow: hidden; transition: width .5s cubic-bezier(.32,.72,0,1); }
+.mw { display: grid; grid-template-columns: 100%; justify-items: end; overflow: hidden; transition: width .5s cubic-bezier(.32,.72,0,1); }
 .mw > span { grid-area: 1 / 1; width: max-content; white-space: nowrap; transition: transform .45s cubic-bezier(.32,.72,0,1); }
 .mw > span:first-child { transition-delay: .18s; }
 .mw > span + span { transform: translateX(calc(100% + 4rem)); transition-delay: 0s; }
