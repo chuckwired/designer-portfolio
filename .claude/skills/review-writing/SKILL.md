@@ -4,6 +4,8 @@ description: Assess how well the case studies are written and what to fix first.
 ---
 # Review the case studies
 
+Optional. Never a step they have to pass before building or publishing. Offer it once there is a working draft to read; run it when they ask or say yes. A low score doesn't block anything.
+
 ## Before reading
 Ask who it's for (a role and level, a company, freelance clients) if you don't know. Judge the writing against that reader: someone busy who skims the first screen and decides whether to read on.
 
@@ -43,4 +45,5 @@ End with the single change that would help most. Show the mark-by-mark table if 
 ## Editing
 Review only unless they ask for edits. When they do, work through one piece at a time, keep their voice, and show the change. Never invent results, numbers, quotes, or their reasoning: leave a gap marked and ask. After editing a protected piece run `node scripts/lock.mjs`; after any edit run `node scripts/check.mjs`.
 
-If they want the review saved, put it in `private/reviews/`. It can quote protected work, so it must never go in a committed file.
+## Keep the record
+All scores, marks, questions, and working notes go in `private/reviews/`, which git ignores: save each run as `<slug>-YYYY-MM-DD.md` (add `-2` rather than overwrite), with the level used. Compare with the last one and say what moved. Tell them it's saved there, and that it stays on this computer only. Never copy any of it into a committed file, a commit message, or a built page.
