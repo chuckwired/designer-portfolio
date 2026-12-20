@@ -57,7 +57,7 @@ The sample designer and projects are made up. The locked demo piece opens with `
 
 ## Design help
 
-Two third-party skills are referenced, not bundled; Claude reads them if you agree: [taste-skill](https://github.com/leonxlnx/taste-skill) for choosing a direction and [apple-design](https://github.com/emilkowalski/skills/tree/main/skills/apple-design) by Emil Kowalski for motion and detail.
+Two third-party skills are referenced, not bundled; Claude reads them if you agree: [taste-skill](https://github.com/leonxlnx/taste-skill) for choosing a direction (you get three options, pick or mix, refine, and revisit once your work is in) and [apple-design](https://github.com/emilkowalski/skills/tree/main/skills/apple-design) by Emil Kowalski for motion and detail.
 
 ## Licence
 
