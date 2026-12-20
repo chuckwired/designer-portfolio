@@ -57,6 +57,8 @@ The sample designer and projects are made up. The locked demo piece opens with `
 
 ## Design help
 
+Ask "review my case studies" and Claude assesses how they read: the opening, your part, the decisions, the evidence, and what to fix first, with a score out of 16 you can track between drafts, judged at your level (junior to principal; it guesses, and you can switch). It won't rewrite or invent anything unless you ask.
+
 Two third-party skills are referenced, not bundled; Claude reads them if you agree: [taste-skill](https://github.com/leonxlnx/taste-skill) for choosing a direction (you get three options, pick or mix, refine, and revisit once your work is in) and [apple-design](https://github.com/emilkowalski/skills/tree/main/skills/apple-design) by Emil Kowalski for motion and detail.
 
 ## Licence

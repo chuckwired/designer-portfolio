@@ -52,11 +52,11 @@ for (const f of walk(at('content', 'locked'))) {
   if (!site.pieces.some((p) => p.slug === slug && p.protected)) warnings.push(`content/locked/${slug}.json is not used by any protected piece`);
 }
 
-// private/imports holds raw source material, some of which becomes public pages
-const notImport = (f) => !relative(at('private'), f).startsWith('imports');
+// private/imports holds raw source material and private/reviews quotes the pieces: both can repeat public text
+const isPiece = (f) => !/^(imports|reviews)[\\/]/.test(relative(at('private'), f));
 
 /* images: present, described, not huge */
-for (const f of [...walk(at('content', 'pieces')), ...walk(at('private')).filter(notImport), ...walk(at('content')).filter((f) => f.endsWith('about.md'))]) {
+for (const f of [...walk(at('content', 'pieces')), ...walk(at('private')).filter(isPiece), ...walk(at('content')).filter((f) => f.endsWith('about.md'))]) {
   const name = relative(ROOT, f);
   if (f.endsWith('.md')) {
     markdown(readFileSync(f, 'utf8'), (u) => {
@@ -70,7 +70,7 @@ for (const f of [...walk(at('content', 'pieces')), ...walk(at('private')).filter
 /* no private sentence may appear in anything public */
 const publicFiles = [...walk(at('content')), ...builtFiles().map((f) => at(f)), at('site.json')].filter((f) => /\.(md|html|txt|xml|json)$/.test(f));
 const publicText = publicFiles.map((f) => [relative(ROOT, f), readFileSync(f, 'utf8')]);
-for (const f of walk(at('private')).filter((f) => f.endsWith('.md') && notImport(f))) {
+for (const f of walk(at('private')).filter((f) => f.endsWith('.md') && isPiece(f))) {
   const lines = readFileSync(f, 'utf8').split('\n').map((l) => l.replace(/^[#>\-\s\d.]+/, '').trim()).filter((l) => l.length >= 40);
   for (const [name, text] of publicText) if (lines.some((l) => text.includes(l))) errors.push(`${name} contains text from ${relative(ROOT, f)}`);
 }

@@ -25,7 +25,7 @@ export const loadPasswords = () => readJSON(at('private', 'passwords.json'), {})
 export const MIN_PASSWORD = 14;
 export const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 // pages are built into the top level, so a piece cannot share a name with a source folder
-const RESERVED = ['about', 'assets', '404', 'content', 'scripts', 'theme', 'private', 'dist', 'node-modules'];
+const RESERVED = ['about', 'assets', '404', 'content', 'scripts', 'theme', 'private', 'dist', 'node-modules', 'imports', 'reviews'];
 export const slugProblem = (slug) =>
   !SLUG.test(slug || '') ? 'use lowercase letters, numbers and hyphens'
     : RESERVED.includes(slug) ? 'that name is reserved' : null;

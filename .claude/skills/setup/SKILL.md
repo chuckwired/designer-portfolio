@@ -12,5 +12,5 @@ Ask in small groups, not all at once. Accept "skip" and "not sure"; a rough draf
 4. **Work.** Follow `import-work`. Names alone are fine.
 5. **Build.** `node scripts/reset.mjs` (removes the demo), then fill `site.json`, `content/about.md`, and the pieces. Delete nothing of theirs.
 6. **Show.** `node scripts/check.mjs`, then `node scripts/serve.mjs`. Open it, look at it yourself on desktop and phone widths, fix what's off, then show them.
-7. **Refine.** Ask what they'd change now their work is in: the look (see "After the first draft" in `pick-a-look`), the words, the order. Offer `polish`.
+7. **Refine.** Ask what they'd change now their work is in: the look (see "After the first draft" in `pick-a-look`), the words, the order. Offer `review-writing` for feedback on the case studies, and `polish`.
 8. **Hand over.** List the gaps still to fill and offer `publish`.
